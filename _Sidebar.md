@@ -1,5 +1,10 @@
 기술문서
 
-캐릭터
+NPC
 - [아군NPC](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/%EC%95%84%EA%B5%B0NPC)
-- 몬스터
+- [몬스터](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/Monster-%EC%84%A4%EA%B3%84-%EA%B5%AC%EC%A1%B0)
+---
+3Sort
+---
+DataDriven
+---
