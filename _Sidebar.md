@@ -10,3 +10,6 @@
 
 ## DataDriven
 - ?
+
+## 기술 스택
+- [Addressable](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/Addressable)
