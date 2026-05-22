@@ -1,7 +1,16 @@
-기술 문서 내역
+# 기술문서
 
-- [아군NPC](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/%EB%89%B4-%ED%8E%98%EC%9D%B4%EC%A7%80)
-- 적군NPC
-- 3-Sort
-- UI
-- Management
+## NPC
+- [아군NPC](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/%EC%95%84%EA%B5%B0NPC)
+- [몬스터](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/Monster-%EC%84%A4%EA%B3%84-%EA%B5%AC%EC%A1%B0)
+
+
+## 3Sort
+- ?
+
+## DataDriven
+- ?
+
+## 기술 스택
+- [Addressable](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/Addressable)
+- [DoTween](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/DoTween)
