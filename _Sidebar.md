@@ -13,7 +13,10 @@
 
 ## 기술 스택
 - [Addressable](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/Addressable)
-- [ServiceLocater](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/ServiceLocater)
 - [DoTween](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/DoTween)
 - [구글 로그인](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/GoogleLogin)
 - [구글 Ads](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/GoogleAds)
+- [NavMeshPlus](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/NavMeshPlus)
+
+## 디자인 패턴
+- [ServiceLocater](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/ServiceLocater)
