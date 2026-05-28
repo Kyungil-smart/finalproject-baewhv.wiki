@@ -19,5 +19,6 @@
 - [NavMeshPlus](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/NavMeshPlus)
 
 ## 디자인 패턴
-- [ServiceLocater](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/ServiceLocater)
-  - [FixedServiceLocater](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/ServiceLocater-&-BaseManager)
+- [ServiceLocater](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/ServiceLocater-&-BaseManager)
+  - [Reference ServiceLocater](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/ServiceLocater)
+  - [서비스 로케이터를 적용한 각종 매니저 지침](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/Manager%EA%B5%AC%EC%84%B1)
