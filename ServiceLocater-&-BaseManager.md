@@ -1,7 +1,7 @@
 # ServiceLocater & BaseManager
  - 전역적으로 사용할 객체들을 관리하고 싱글톤 대비 결합도를 낮추기 위한 설계로써 크게는 전역 관리를 위한 `Service` 와 이에 런타임 생명주기 설정을 위한 `BaseManager` 로 구성 되어 있습니다  
 
-## 내부에선 `EManagerType(열거형)`을 통해 각 3개의 생명주기를 관리합니다 
+## `EManagerType(열거형)`을 통해 각 3개의 생명주기를 관리합니다 
 - `none` : 배정된 씬과 함께 사라지기 위한 매니저
 - `dontDestroyOnLoad` : 모든 씬에서 파괴 되지 않아야 할 매니저
 - `Session` : 하나의 씬만이 아닌 두개 이상의 씬에서 존재해야 할 매니저 
