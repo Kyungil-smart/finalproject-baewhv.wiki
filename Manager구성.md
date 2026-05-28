@@ -60,5 +60,6 @@ sequenceDiagram
 ### PlayerManager
 - 4개의 플레이어블 캐릭터 접근
 - 플레이어 경험치 및 레벨 관리
+- 스폰 포인트와 부활위치 관리
 ### SortManager
 - 3-sort에 관한 로직 관리.
