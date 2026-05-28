@@ -16,9 +16,9 @@ sequenceDiagram
     Note right of Stage1: MonsterManager(mono)
     Note right of Stage1: PlayerManager(mono)
     Note right of Stage1: SortManager(mono)
-    Note right of StageN: MonsterManager(mono)
-    Note right of StageN: PlayerManager(mono)
-    Note right of StageN: SortManager(mono)
+    Note right of SN2 : MonsterManager(mono)
+    Note right of SN2 : PlayerManager(mono)
+    Note right of SN2 : SortManager(mono)
 
     Note over Title, StageN: SoundManager(mono)
     Note over Title, StageN: GoogleLoginManager(mono)
