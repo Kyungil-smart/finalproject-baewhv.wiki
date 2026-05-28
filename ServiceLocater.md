@@ -51,8 +51,8 @@ public static class ServiceLocator
 ```
 <br/>
 
-- ServiecLocater 클래스는 ServiceLocater 패턴을 사용한 스크립트다.
-- ServiecLocater 패턴을 사용한 이유
+- ServiceLocater 클래스는 ServiceLocater 패턴을 사용한 스크립트다.
+- ServiceLocater 패턴을 사용한 이유
   -  싱글톤 패턴은 전역적으로 단 하나만 존재하는 객체가 있어야 할 때, 사용되는 패턴이지만
   -  너무 남발하면 강한 커플링이 일어나고 추후 개방폐쇄 원칙 조건에 부합하지 않게된다.
   -  그래서 이 패턴을 사용하여 느슨한 커플링을 유도하고, 서로를 모르는 채로 상호작용 시켜줄 수 있는 효과를 기대함
