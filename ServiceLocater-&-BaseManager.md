@@ -18,7 +18,10 @@
 
   - `Get` 매서드에서는 서비스에 등록된 매니저들을 끌어다 사용하는 역할을 합니다 `if (_services.TryGetValue(typeof(T), out object service) // 위 조건을 통해 딕셔너리 내부에 T가 있다면 그 데이터를 바로 받아와 줍니다) return (T)service;` 이후 `object`타입인 서비스를 `(T)`로 형변환 시켜 리턴하여 줍니다 
 
-  - 전체 코드
+
+<details>
+<summary> 전체 코드 </summary>
+
 ```csharp
 public static class Service
 {
@@ -45,6 +48,7 @@ public static class Service
     }
 }
 ```
+</details>
 
 ## `BaseManager`의 역할 
 
@@ -59,8 +63,9 @@ public static class Service
 하게 됩니다 
   - 마지막으로 `OnDestroy` 단계에서 다시한번 형 변환 후 UnRegister를 통해 메모리에서 내리는 기능을 공통으로 수행합니다 
 
+<details>
+<summary> 전체 코드 </summary>
 
-  - 전체 코드 
 ```csharp
 public abstract class BaseManager<T> : MonoBehaviour where T : MonoBehaviour
 {
@@ -94,3 +99,19 @@ public abstract class BaseManager<T> : MonoBehaviour where T : MonoBehaviour
     }
 }
 ```
+</details>
+
+## 사용방법 
+ 1. 각 매니저는 BaseManager를 상속받아 줍니다 ex) `public class GameManager : BaseManager<GameManager>` 이를 통해 서비스에 등록 해제는 관리가 되게 됩니다 
+ 2. 이제 등록된 매니저 프리팹에 인스펙터 상에 `Eunm`값을 통해 생명 주기를 지정해 줍니다 이를 통해 설정은 완료 되었으며 
+ 3. 매니저 내부에서 받아와야 할 매서드는 `public`으로 열어주신 뒤 `Service.Get<받아올 매니저>()?.public으로 열려있는 매서드();`로 작성 해 주시면 됩니다 기존 사용하시던 싱글톤에서 `GameManager.Instance.매서드` 부분을 대체한다고 생각해 주시면 편할 겁니다 
+
+## `interface`를 이용한 방식과의 차이점
+- 딕셔너리의 `key`값으로 `interface` 대신 `MonoBehaviour`를 받아옵니다 
+- `interface` 아닌 구체적인 `MonoBehaviour`에 의존합니다 
+
+   - 장점 
+      1. 유니티의 라이프 사이클 `Awake ~ OnDestroy`과의 연동이 편리합니다
+      2. 이를 통해 유니티의 `Awake` 때 자동으로 등록되고, `OnDestroy` 시점에 자동으로 해제되므로 유니티 씬 전환시에 메모리 누수가 발생하지 않습니다
+   - 단점
+      1. 인터페이스 방식은 `MonsterManager`와 `PlayerManager`에서 같은 `interface`를 받고 있을 시 하나의 `interface`만으로 두 매니저가 다 참조가 가능하며 추후 추가 될 매니저또한 같은 `interface`를 구현 하면 교체나 추가가 간편하지만 해당 방식은 구체적인 Manager 클래스를 알아야 하기에 수정이나 교체 추가시 참조중인 다른 클레스를 건드려야 한다는 단점이 있습니다 
