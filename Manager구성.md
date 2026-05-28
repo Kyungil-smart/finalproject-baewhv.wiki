@@ -51,6 +51,7 @@ sequenceDiagram
 - 영구히 획득한 보상 관리.
   - Ingame 시작 시 플레이어에게 버프 제공
   - Ingame 종료 시 획득한 보상 추가
+## None (씬 전환시 소멸)
 ### MonsterManager
 - 어떠한 몬스터를 가지고 있는지 주입
 - 웨이브 관리
