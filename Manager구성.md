@@ -16,14 +16,14 @@ sequenceDiagram
     Note right of Stage1: MonsterManager(mono)
     Note right of Stage1: PlayerManager(mono)
     Note right of Stage1: SortManager(mono)
-    Note right of SN2 : MonsterManager(mono)
-    Note right of SN2 : PlayerManager(mono)
-    Note right of SN2 : SortManager(mono)
+    Note right of StageN: MonsterManager(mono)
+    Note right of StageN: PlayerManager(mono)
+    Note right of StageN: SortManager(mono)
 
-    Note over Title, StageN: SoundManager(mono)
-    Note over Title, StageN: GoogleLoginManager(mono)
-    Note over Title, StageN: GoogleAdsManager(mono)
-    Note over Title, StageN: LocalizingManager(mono)
+    Note over Title, SN2 : SoundManager(mono)
+    Note over Title, SN2 : GoogleLoginManager(mono)
+    Note over Title, SN2 : GoogleAdsManager(mono)
+    Note over Title, SN2 : LocalizingManager(mono)
 ```
 
 ## DDOL
