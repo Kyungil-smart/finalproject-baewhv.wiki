@@ -20,3 +20,4 @@
 
 ## 디자인 패턴
 - [ServiceLocater](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/ServiceLocater)
+  - [FixedServiceLocater](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/ServiceLocater-&-BaseManager)
