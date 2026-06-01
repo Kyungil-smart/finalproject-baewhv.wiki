@@ -12,6 +12,7 @@ Service.Get<UIManager>()?.GetUI<IngameUIBottomController>?.SetHPGauge();
 
 ### UIController
 - 설정창 UI를 제외하고는 해당 씬에 배치된 UI에만 접근하도록 설정되어있습니다.
+  - ServiceLocater는 Session이나 DDOL에 의해 주기가 관리되고 있지만 UI는 해당 씬을 벗어나면 소멸합니다.
 
 
 ### UI 연동작업 규칙
