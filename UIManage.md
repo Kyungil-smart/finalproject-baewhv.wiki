@@ -22,3 +22,7 @@ Service.Get<UIManager>()?.GetUI<IngameUIBottomController>?.SetHPGauge();
 - UI 반응에 따라 객체에 전달해야하는경우 (EX : Skill Button, SortEnd)
   1. 해당 매니저에서 UI 반응에 해당하는 함수를 만들어 public으로 열어둡니다.
   2. UI상에서 Service를 이용해 해당 매니저에 접근하여 함수를 호출합니다.
+
+### 마무리
+- UI의 역할은 복잡한 계산을 최대한 덜어내고 MVC 혹은 MVP 패턴의 VIEW역할만 하고자 합니다.
+- 주요한 계산은 매니저에서 작업해주시고 UI에서는 최소한의 상호작용만 만드려합니다.
