@@ -1,6 +1,6 @@
 # 작업 가이드
 - 유니티에서 모바일 빌드 확인
-- 유니티에서 데이터 테이블 불러오는 방법
+- [유니티에서 데이터 테이블 불러오는 방법](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/%EC%9C%A0%EB%8B%88%ED%8B%B0%EC%97%90%EC%84%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%85%8C%EC%9D%B4%EB%B8%94-%EB%B6%88%EB%9F%AC%EC%98%A4%EB%8A%94-%EB%B0%A9%EB%B2%95)
 
 # 기술문서
 
