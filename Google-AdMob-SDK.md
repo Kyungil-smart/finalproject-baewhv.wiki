@@ -49,7 +49,7 @@ public class AdsController : BaseManager<AdsController>
             // 동의 연령 미달 광고 설정                         청소년 미성년자인가                   아닌가 
             TagForUnderAgeOfConsent = isKidApp ? TagForUnderAgeOfConsent.True : TagForUnderAgeOfConsent.False,
             
-            // 콘텐츠 등급 지정  G : 전체 이용가 , PG : 12세 이상 이용 , MA : 청불등급(성인광고) , T : 설명상 전체이용가로 보이긴 함 (Content suitable for teen and older audiences.)
+            // 콘텐츠 등급 지정  G : 전체 이용가 , PG : 12세 이상 이용 , MA : 청불등급(성인광고) , T : 설명상 15세 이상 느낌 보이긴 함 (Content suitable for teen and older audiences.)
             MaxAdContentRating = MaxAdContentRating.G , PG , MA , T
         };
         
@@ -103,6 +103,45 @@ public class AdsController : BaseManager<AdsController>
                 Debug.LogError($"광고 로드 실패 : {error}");
                 return;
             }
+
+            // 광고로 인한 매출을 확인 하고 싶을 때 
+            _rewardedAd.OnAdPaid += (AdValue value) =>
+            {
+                Debug.Log($"수익 : {value.Value}");
+            };
+            
+            // 유저의 광고 클릭 횟수를 확인 하고 싶을 때
+            int clicknum = 0;
+            _rewardedAd.OnAdClicked += () =>
+            {
+                clicknum++;
+                Debug.Log("유저가 광고를 클릭하고 넘어감 : 유저 -1");
+            };
+            
+            // 광고가 노출됨을 카운트 하고 싶을 때 
+            _rewardedAd.OnAdImpressionRecorded += () =>
+            {
+                Debug.Log("광고가 노출됨");
+            };
+            
+            // 광고가 열렸을때 게임의 사운드와 같은 게임 로직을 멈추기 위해 
+            _rewardedAd.OnAdFullScreenContentOpened += () =>
+            {
+                // Service.Get<SoundManager>?.MuteSound();
+            };
+
+            // 유저가 광고를 다 안보고 광고 창을 닫을 경우 
+            _rewardedAd.OnAdFullScreenContentClosed += () =>
+            {
+                MobileAdsEventExecutor.ExecuteInUpdate(LoadAds);
+            };
+            
+            // 광고 표시 도중 (인터넷 끊김) 과 같은 에러로 인해 광고가 끊겼을 경우
+            _rewardedAd.OnAdFullScreenContentFailed += (AdError adError) =>
+            {
+                MobileAdsEventExecutor.ExecuteInUpdate(LoadAds);
+            };
+
             _rewardedAd = ad;
             Debug.Log("광고 로드 성공");
         });
