@@ -1,15 +1,17 @@
-# google ads R&D
+## 광고를 위한 사전 준비 
 
-- 가장 먼저 [google admob](https://admob.google.com/intl/ko/home/?_gl=1*1hrsz91*_up*MQ..*_ga*MTUyNjgzNjU2LjE3ODIzNzI5OTM.*_ga_6R1K8XRD9P*czE3ODIzNzI5OTIkbzEkZzEkdDE3ODIzNzM4OTkkajU5JGwwJGgw) 페이지에 가입 
-- 이후 홈 탭에서 앱 추가를 통해 앱ID를 확보해야합니다 (테스트용 id 발급은 따로 없는 것으로 보임) 앱ID의 영우 앱 생성 이후 설정 탭에 들어가면 찾을 수 있다 
-- 이후 광고 단위 형식을 선택 (선택을 통한 광고 시청을 하는 리워드 타입이 제일 잘 맞을 것으로 예상됨)을 통해 광고 단위 ID도 발급을 받게 되면 사전 준비는 끝난다
-- 일단 나는 테스트를 위해 테스트 광고 id를 사용할 예정이다 (테스트 계정에서 광고단위ID 이용시 제제를 당할 수 있다고 함) [테스트 광고 ID](https://developers.google.com/admob/android/test-ads?hl=ko)
-
-- 이후 유니티에서 사용하기 위한 sdk [구글 ads SDK](https://github.com/googleads/googleads-mobile-unity/releases/tag/v11.2.0)를 받아줍니다 
-- 다운 받은 유니티 패키지 적용 이후 
-<img width="587" height="777" alt="image" src="https://github.com/user-attachments/assets/d9fdc4b5-72ef-4e30-873d-e557fd4f3d73" /> 
-세팅 페이지로 들어가서 
+1. 가장 먼저 [google admob](https://admob.google.com/intl/ko/home/?_gl=1*1hrsz91*_up*MQ..*_ga*MTUyNjgzNjU2LjE3ODIzNzI5OTM.*_ga_6R1K8XRD9P*czE3ODIzNzI5OTIkbzEkZzEkdDE3ODIzNzM4OTkkajU5JGwwJGgw) 페이지에 가입 
+2. 홈 탭에서 앱 추가를 통해 앱ID를 확보해야합니다 (테스트용 id 발급은 따로 없는 것으로 보임) 앱ID의 영우 앱 생성 이후 설정 탭에 들어가면 찾을 수 있다 
+3. 이후 광고 단위 형식을 선택 (선택을 통한 광고 시청을 하는 리워드 타입이 제일 잘 맞을 것으로 예상됨)을 통해 광고 단위 ID도 발급을 받게 되면 사전 준비는 끝난다
+    -  3-1. 일단 테스트를 위해 테스트 광고 id를 사용할 예정이다 (테스트 계정에서 광고단위ID 이용시 제제를 당할 수 있다고 함) [테스트 광고 ID](https://developers.google.com/admob/android/test-ads?hl=ko)
+4. 이후 유니티에서 사용하기 위한 sdk [구글 ads SDK](https://github.com/googleads/googleads-mobile-unity/releases/tag/v11.2.0)를 받아줍니다 
+5. 다운 받은 유니티 패키지 적용 이후 
+<img width="587" height="777" alt="image" src="https://github.com/user-attachments/assets/d9fdc4b5-72ef-4e30-873d-e557fd4f3d73" />
+ 
+세팅 페이지로 들어가서
+ 
 <img width="352" height="103" alt="image" src="https://github.com/user-attachments/assets/0b4dff78-0688-4f58-84fd-5771110bf304" />
+
 앱 id 부분에 발급받은 id들을 입력 까지가 구글 ads 사용을 위한 준비 작업
 
 - 이후 사용을 위한 sdk 초기화 작업 
@@ -18,6 +20,7 @@ public class AdsController : BaseManager<AdsController>
 {
     // 발급 받은 or 테스트 광고 단위 ID
     private string adId = "ca-app-pub-3940256099942544/5224354917";
+
     // 광고 단위 유형에 따른 다른 불러오기 
 
     // 보상형 광고
@@ -62,7 +65,10 @@ public class AdsController : BaseManager<AdsController>
                 return;
             }
             Debug.Log("SDK 초기화 완료");
-            LoadAds();
+
+            // 구글 ads 같은 경우 외부 백그라운드 스레드이기 떄문에 메인 스레드에 있는 유니티 로직에 함부로 손대면 게임이 멈춰버림 
+            // 이를 멈추지 않도록 유니티 메인 스레드와 sdk 이벤트를 동기화 시켜주는 역할 
+            MobileAdsEventExecutor.ExecuteInUpdate(LoadAds);
         });
     }
 
@@ -81,7 +87,7 @@ public class AdsController : BaseManager<AdsController>
             _rewardedAd = null;
         }
 
-        // 구글 서버에 보낼 광고 리퀘스트 (서버에 광고 달라고 요청할 전광판)
+        // 구글 서버에 보낼 광고 리퀘스트 (서버에 광고 달라고 요청)
         AdRequest request = new();
 
         // 크기 지정이 필요한 배너 광고의 경우  사이즈와       위치 설정 가능  (이외에 전면광고의 경우 스마트폰 크기에 맞춰서 전체 화면으로 나온다고 함)
@@ -111,8 +117,6 @@ public class AdsController : BaseManager<AdsController>
             // 광고 틀어!
             _rewardedAd.Show((Reward reward) =>
             {
-                // 구글 ads 같은 경우 외부 백그라운드 스레드이기 떄문에 메인 스레드에 있는 유니티 로직에 함부로 손대면 게임이 멈춰버림 
-                // 이를 멈추지 않도록 유니티 메인 스레드와 sdk 이벤트를 동기화 시켜주는 역할 
                 MobileAdsEventExecutor.ExecuteInUpdate(() =>
                 {
                     // 광고에 대한 보상을 적용
