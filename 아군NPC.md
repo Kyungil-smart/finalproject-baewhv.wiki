@@ -1,4 +1,3 @@
-```
 # 아군NPC 기술문서
 
 > 프로젝트: Atra's Order: Sort Heroes  
@@ -59,6 +58,21 @@
 ```
 
 </details>
+
+### 스크립트 작성 구분
+
+| 스크립트 | 작성자 | 비고 |
+|:---|:---|:---|
+| BaseCharacter, PlayerManager | 원탁 | 플레이어 시스템 핵심 |
+| PlayerBaseState + 5개 State | 원탁 | 상태 머신 |
+| PlayerRelics | 원탁 | 유물 발동 로직 |
+| PlayerStateMachine, PlayerStats | 원탁 | |
+| CharacterStats | 원탁 | 스탯 struct |
+| Effect 클래스 6개 | 원탁 | BaseEffect 상속, 스킬 로직 구현 |
+| BaseController — SetDamage, SetHeal | 원탁이 작성 | 이후 유훈님이 몬스터용 로직 추가 |
+| BaseController — 나머지 | 유훈님/팀장 | 공용 NPC 부모 |
+| BaseSkill, Skill | 유훈님 | 스킬 실행 엔진 기초 틀 |
+| CharacterMovement | 유훈님 | NavMeshAgent 이동 |
 
 ---
 
@@ -590,5 +604,3 @@ BaseController.HitFlash()는 DOTween으로 스프라이트 색상을 빨간색�
 **유물 퍼센트 가산 적용** — 복수의 퍼센트 유물을 순차 곱하면 복리 효과가 생기는데, 기획 의도는 단순 합산이었다. 합산 후 1회 적용하는 방식으로 맞췄다.
 
 **Addressables 핸들 해제** — PlayerManager.OnDestroy()에서 Addressables 핸들을 Release한다. 스테이지 재진입 시 캐시된 프리팹이 동기 콜백을 발생시키는 문제가 있었는데, 핸들을 해제하면 다음 로드에서 정상적으로 비동기 처리된다.
-
-```
