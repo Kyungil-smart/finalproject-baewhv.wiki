@@ -59,20 +59,6 @@
 
 </details>
 
-### 스크립트 작성 구분
-
-| 스크립트 | 작성자 | 비고 |
-|:---|:---|:---|
-| BaseCharacter, PlayerManager | 원탁 | 플레이어 시스템 핵심 |
-| PlayerBaseState + 5개 State | 원탁 | 상태 머신 |
-| PlayerRelics | 원탁 | 유물 발동 로직 |
-| PlayerStateMachine, PlayerStats | 원탁 | |
-| CharacterStats | 원탁 | 스탯 struct |
-| Effect 클래스 6개 | 원탁 | BaseEffect 상속, 스킬 로직 구현 |
-| BaseController — SetDamage, SetHeal | 원탁이 작성 | 이후 유훈님이 몬스터용 로직 추가 |
-| BaseController — 나머지 | 유훈님/팀장 | 공용 NPC 부모 |
-| BaseSkill, Skill | 유훈님 | 스킬 실행 엔진 기초 틀 |
-| CharacterMovement | 유훈님 | NavMeshAgent 이동 |
 
 ---
 
