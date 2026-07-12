@@ -2,7 +2,7 @@
 
 > 프로젝트: Atra's Order: Sort Heroes  
 > 담당: 플레이어 캐릭터 시스템  
-> 작성자: 원탁  
+> 작성자: 최원탁  
 > 환경: Unity 6 / C# / Android (1080×2400)
 
 ---
