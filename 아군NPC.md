@@ -537,7 +537,7 @@ Sort 진입 시 이전 웨이브 버프를 제거하고, GameOver 시 부활을 
 | 메서드 | 호출 주체 | 용도 |
 |:---|:---|:---|
 | ApplyBuff() | SortManager | 3-Sort 매칭 시 캐릭터별 버프 |
-| ApplyLevelReward() | LevelManager | 레벨업 보상 전체 적용 |
+| ApplyLevelReward() | PlayerManagerForExp(파셜클래스) | 레벨업 보상 전체 적용 |
 | Characters[] | BaseMonster | 몬스터가 공격 대상 참조 |
 | StartRevive() | DiePlayerState | 사망 시 부활 시작 |
 | ImmediateRevive() | MAX_HP_P Effect | 힐러 즉시 부활 |
