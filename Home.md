@@ -13,7 +13,7 @@
 
 
 ## 3Sort
-- ?
+- 
 
 ## DataDriven
 - [SheetToJson](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/SheetToJson)
@@ -24,7 +24,6 @@
 ## 기술 스택
 - [Addressable](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/Addressable)
 - [DoTween](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/DoTween)
-- [구글 로그인](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/GoogleLogin)
 - [구글 Ads](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/GoogleAds)
 - [NavMeshPlus](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/NavMeshPlus)
 
