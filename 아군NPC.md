@@ -200,7 +200,7 @@ AttackPlayerState.Update()에서 AttackTimer가 SkillCoolTime을 초과하면 Us
 ```csharp
 public override void ApplyEffect(BaseController user, ITargetable target, Skill skill)
 {
-    // 방어 무시 유물이 적용된 경우
+    // 몬스터의 방어무시 효과가 적용될 경우
     if (BaseSkill.isIgnoreDef)
     {
         target.GetTargetObject.TryGetComponent(out BaseController targetObject);
