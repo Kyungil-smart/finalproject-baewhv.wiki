@@ -92,19 +92,18 @@ Presenter인 BaseCharacter는 `BindHpUI()`, `BindSkillUI()`, `BindDeathUI()` 세
 <details>
 <summary>초기화 흐름도 (펼치기)</summary>
 
-```
-SpawnAllCharacters()
-  ├─ 배열 초기화 (_characters[], _coroutines[], _sortBuffStats[], _slot[])
-  ├─ LoadStaticValues()  ← STATIC_VALUE_TABLE에서 부활시간 로드
-  ├─ for문: 4캐릭터 반복
-  │    ├─ 스킬 컷신 영상 사전 로드
-  │    ├─ Instantiate → homePosition / spawnPosition 할당
-  │    ├─ Init(CharacterRawData, PlayerStats)
-  │    └─ UI 슬롯 생성 요청 (AddCharacter)
-  ├─ ApplyRelicStats()  ← 유물 효과 일괄 적용
-  ├─ for문: UI 바인딩 3종 (HP바, 스킬 게이지, 사망 표시)
-  ├─ SortManager에 슬롯 동기화 요청
-  └─ GameManager 상태 변화 구독
+```mermaid
+flowchart TD
+    A[PlayerManager.Awake] --> B[LoadCharcterPrefab]
+    B --> C[Addressables.LoadAssetAsync 완료]
+    C --> D{TutorialManager?}
+    D -->|없음| E[SpawnAllCharacters]
+    E --> F[배열 초기화 + LoadStaticValues]
+    F --> G[for문: 4캐릭터 스폰 + Init + UI 슬롯 생성]
+    G --> H[ApplyRelicStats]
+    H --> I[for문: UI 바인딩 3종]
+    I --> J[SortManager 슬롯 동기화]
+    J --> K[GameManager 상태 변화 구독]
 ```
 
 </details>
@@ -116,14 +115,14 @@ SpawnAllCharacters()
 <details>
 <summary>튜토리얼 스폰 흐름도 (펼치기)</summary>
 
-```
-Addressables 완료 콜백
-  └─ TutorialManager 존재 → 개별 스폰
-       ├─ SpawnSingleCharacter(0)  ← 전사
-       ├─ SpawnSingleCharacter(2)  ← 마법사
-       ├─ ApplyRelicStats()
-       ├─ SortManager.AutoSetupUISlots()
-       └─ GameManager.CurrentState.AddListener(OnGameStateChanged)
+```mermaid
+flowchart TD
+    A[Addressables 완료 콜백] --> B{TutorialManager?}
+    B -->|존재| C[SpawnSingleCharacter 0 - 전사]
+    C --> D[SpawnSingleCharacter 2 - 마법사]
+    D --> E[ApplyRelicStats]
+    E --> F[SortManager.AutoSetupUISlots]
+    F --> G[GameManager 상태 변화 구독]
 ```
 
 </details>
@@ -137,19 +136,17 @@ Addressables 완료 콜백
 <details>
 <summary>Init 흐름도 (펼치기)</summary>
 
-```
-Init(CharacterRawData, PlayerStats)
-  ├─ 캐릭터별 애니메이터 오버라이드 로드
-  ├─ 공격 효과음 매핑
-  ├─ 스킬 컷신 주소 저장
-  ├─ _baseStats 생성 (데이터 테이블 원본)
-  ├─ _currentStats = _baseStats (초기에는 동일하게 복사)
-  ├─ skills 리스트 구성
-  │    ├─ skills[0] ← 기본공격 (ATK_ID)
-  │    └─ skills[1] ← 액티브 스킬 (SKILL_ID)
-  ├─ 탐색 타입 / 전투 설정 초기화
-  ├─ CurrentHp / 이동속도 동기화
-  └─ StateMachine → SpawnPlayerState 진입
+```mermaid
+flowchart TD
+    A["Init(CharacterRawData, PlayerStats)"] --> B[애니메이터 오버라이드 로드]
+    B --> C[공격 효과음 매핑]
+    C --> D[스킬 컷신 주소 저장]
+    D --> E["_baseStats 생성 (데이터 테이블 원본)"]
+    E --> F["_currentStats = _baseStats"]
+    F --> G["skills 구성: [0] 기본공격 / [1] 액티브"]
+    G --> H[탐색 타입 / 전투 설정 초기화]
+    H --> I[CurrentHp / 이동속도 동기화]
+    I --> J[StateMachine → SpawnPlayerState]
 ```
 
 </details>
@@ -192,23 +189,16 @@ skills[0]에 기본공격이 먼저 들어가야 하는 이유는, AttackPlayerS
 
 스탯은 아래 순서로 누적되며, 각 계층은 독립적으로 적용/해제가 가능합니다.
 
-```
-데이터 테이블 원본 (CHARACTER_TABLE)
-       │
-       ▼
- 유물 효과 적용 (ApplyRelicStats)
-  → 퍼센트 보너스를 먼저 합산 후 기본값에 1회만 곱셈
-       │
-       ▼
- 레벨업 보상 적용 (ApplySingleStat)
-  → 고정값 가산
-       │
-       ▼
- 3-Sort 버프 적용 (ApplyBuff)
-  → 고정값 가산 + _sortBuffStats에 델타 기록
-       │
-       ▼
- 최종 전투 스탯
+```mermaid
+flowchart TD
+    A["데이터 테이블 원본 (CHARACTER_TABLE)"] --> B["유물 효과 (ApplyRelicStats)"]
+    B --> C["레벨업 보상 (ApplySingleStat)"]
+    C --> D["3-Sort 버프 (ApplyBuff)"]
+    D --> E[최종 전투 스탯]
+
+    B -.-|"퍼센트 합산 후 1회 곱셈"| B
+    C -.-|"고정값 가산"| C
+    D -.-|"고정값 가산 + _sortBuffStats 델타 기록"| D
 ```
 
 유물의 퍼센트 보너스를 합산 후 1회 적용하는 이유는 두 가지입니다. 첫째, 순차적으로 곱하면 복리로 계산되어 기획 의도보다 높은 수치가 나오기 때문입니다. 예를 들어 기본 공격력 100에 10% 보너스가 두 번 적용되는 경우, 합연산 방식은 퍼센트를 먼저 더해서(10% + 10% = 20%) 기본값에 1회 적용하므로 100 + 20 = 120이 됩니다. 반면 곱연산 방식은 각 보너스를 백분율로 변환하여(10% → 1.1) 순차적으로 곱하므로 100 × 1.1 × 1.1 = 121이 됩니다. 둘째, 퍼센트와 고정값이 섞여있을 때 적용 순서에 따라 결과가 달라지는 문제가 있습니다. 퍼센트를 먼저 합산하여 기본값에 적용한 뒤 고정값을 별도로 가산하는 방식으로, 적용 순서에 따른 편차를 없앴습니다.
@@ -225,23 +215,20 @@ skills[0]에 기본공격이 먼저 들어가야 하는 이유는, AttackPlayerS
 
 ### 5-2. 상태 전이도
 
-```
-  ┌──────────────────────────────────────────────────┐
-  │                                                  │
-  ▼                                                  │
-Spawn ──(홈 도착)──▶ Idle ──(타겟 발견)──▶ Chase     │
-                       ▲                    │        │
-                       │              (사거리 도달)   │
-                       │                    ▼        │
-                       │                  Attack     │
-                       │                    │        │
-                       ├──(타겟 소실)────────┘        │
-                       │                             │
-                       │    ┌────(HP ≤ 0)────────────┘
-                       │    ▼
-                       │   Die ──(부활 완료)──▶ Spawn
-                       │
-                       └──(추적범위 이탈)
+```mermaid
+stateDiagram-v2
+    [*] --> Spawn
+    Spawn --> Idle : 홈 도착
+    Idle --> Chase : 타겟 발견 (사거리 밖)
+    Idle --> Attack : 타겟 발견 (사거리 내 / 힐러)
+    Chase --> Attack : 사거리 도달
+    Chase --> Idle : 타겟 소실 / 추적범위 이탈
+    Attack --> Idle : 타겟 소실 / 사망
+    Attack --> Chase : 사거리 이탈
+    Idle --> Die : HP ≤ 0
+    Chase --> Die : HP ≤ 0
+    Attack --> Die : HP ≤ 0
+    Die --> Spawn : 부활 완료
 ```
 
 ### 5-3. 각 상태별 동작
@@ -323,25 +310,30 @@ AttackPlayerState에서 쿨타임이 충족되면 `BaseCharacter.UseSkill(0)` �
 <details>
 <summary>액티브 스킬 흐름도 (펼치기)</summary>
 
-```
-UI 터치
-  └─ TryUseActiveSkill()
-       ├─ _isDead? ──── Yes ──▶ return
-       ├─ isCC? ─────── Yes ──▶ return
-       ├─ 쿨타임 부족? ─ Yes ──▶ return
-       ├─ 타겟 없음? ── Yes ──▶ return
-       └─ 검증 통과
-            ├─ 컷신 영상 있음 ──▶ VideoManager.PlayVideo()
-            │                      └─ 영상 종료 콜백
-            │                           └─ ExecuteActiveSkill()
-            └─ 컷신 영상 없음 ──▶ ExecuteActiveSkill() 직접 호출
+```mermaid
+flowchart TD
+    A[UI 터치] --> B{_isDead?}
+    B -->|Yes| Z[return]
+    B -->|No| C{isCC?}
+    C -->|Yes| Z
+    C -->|No| D{쿨타임 충족?}
+    D -->|No| Z
+    D -->|Yes| E{적 대상인데 타겟 없음?}
+    E -->|Yes| Z
+    E -->|No| F{컷신 영상?}
+    F -->|있음| G[VideoManager.PlayVideo]
+    G --> H[영상 종료 콜백]
+    H --> I{_isDead? - 영상 중 사망 방어}
+    I -->|Yes| Z
+    I -->|No| J[ExecuteActiveSkill]
+    F -->|없음| J
 
-ExecuteActiveSkill()
-  ├─ _isDead? ── Yes ──▶ return (영상 중 사망 방어)
-  ├─ DotField (마법사) ──▶ UseSkill(1) + 지진마법 조건부 발동
-  ├─ Instant (전사/궁수/힐러) ──▶ UseSkill(1)
-  ├─ 쿨타임 초기화
-  └─ PlayerRelics.TryShield() (보호막 유물 체크)
+    J --> K{EActiveSkillBehavior?}
+    K -->|DotField| L["UseSkill 1 + 지진마법 조건부"]
+    K -->|Instant| M[UseSkill 1]
+    L --> N[쿨타임 초기화]
+    M --> N
+    N --> O[PlayerRelics.TryShield]
 ```
 
 </details>
@@ -462,33 +454,31 @@ EXP 및 레벨업 판정 로직은 팀장이 작성한 `PlayerManagerForEXP.cs`�
 <details>
 <summary>부활 시스템 흐름도 (펼치기)</summary>
 
-```
-HP ≤ 0
-  └─ CheckDeath()
-       ├─ _isDead = true
-       └─ ChangeState(DiePlayerState)
-            └─ Enter()
-                 ├─ SetActive(false)
-                 └─ PlayerManager.StartRevive()
-                      │
-                      ├─ GameOver? ── Yes ──▶ return (부활 차단)
-                      └─ No
-                           └─ ReviveCoroutine 시작
-                                ├─ 매 프레임 SetDeathCount() UI 갱신
-                                │
-                                ├─ 도중에 힐러 액티브 발동?
-                                │    └─ ImmediateRevive()
-                                │         ├─ GameOver? ── Yes ──▶ return
-                                │         ├─ 기존 코루틴 중단
-                                │         └─ SetActive(true) ──▶ SpawnState
-                                │
-                                ├─ 도중에 GameOver?
-                                │    └─ StopAllReviveCoroutines() ──▶ 중단
-                                │
-                                └─ 타이머 완료
-                                     └─ SetActive(true) ──▶ SpawnState
-                                          └─ DiePlayerState.Exit()
-                                               └─ Revive()
+```mermaid
+flowchart TD
+    A["HP ≤ 0"] --> B[CheckDeath]
+    B --> C["_isDead = true"]
+    C --> D[ChangeState - DiePlayerState]
+    D --> E["SetActive(false)"]
+    E --> F[PlayerManager.StartRevive]
+    F --> G{GameOver?}
+    G -->|Yes| H[return - 부활 차단]
+    G -->|No| I[ReviveCoroutine 시작]
+    I --> J[매 프레임 SetDeathCount UI 갱신]
+
+    J --> K{도중에 힐러 액티브?}
+    K -->|Yes| L[ImmediateRevive]
+    L --> M{GameOver?}
+    M -->|Yes| H
+    M -->|No| N[기존 코루틴 중단]
+    N --> O["SetActive(true) → SpawnState"]
+
+    J --> P{도중에 GameOver?}
+    P -->|Yes| Q[StopAllReviveCoroutines]
+
+    J --> R{타이머 완료?}
+    R -->|Yes| S["SetActive(true) → SpawnState"]
+    S --> T["DiePlayerState.Exit → Revive()"]
 ```
 
 </details>
@@ -513,18 +503,21 @@ HP ≤ 0
 
 플레이어 시스템은 단독으로 동작하지 않으며, 다른 팀원이 담당한 시스템들과 Service Locator 패턴을 통해 연동됩니다.
 
-```
-GameManager ──(상태 변화)──▶ PlayerManager ──(버프 리셋/전투 전환)──▶ BaseCharacter
-SortManager ──(Sort 완료)──▶ PlayerManager ──(ApplyBuff)──▶ BaseCharacter
+```mermaid
+graph LR
+    GM[GameManager] -->|상태 변화| PM[PlayerManager]
+    SM[SortManager] -->|Sort 완료| PM
+    PM -->|버프 리셋 / 전투 전환| BC[BaseCharacter]
+    PM -->|ApplyBuff| BC
 
-PlayerManager ──(데이터 조회)──▶ DataManager
-              ──(유물 조회)──▶ RelicManager
-              ──(UI 생성)──▶ UIManager
-              ──(Sort 동기화)──▶ SortManager
+    PM -->|데이터 조회| DM[DataManager]
+    PM -->|유물 조회| RM[RelicManager]
+    PM -->|UI 생성| UM[UIManager]
+    PM -->|Sort 동기화| SM
 
-BaseCharacter ──(컷신 재생)──▶ VideoManager / ResourcesManager
-              ──(SFX 재생)──▶ SoundManager
-              ──(이펙트)──▶ EffectManager
+    BC -->|컷신 재생| VM[VideoManager]
+    BC -->|SFX 재생| SndM[SoundManager]
+    BC -->|이펙트| EM[EffectManager]
 ```
 
 | 목적 | 연동 대상 | 설명 |
@@ -536,3 +529,71 @@ BaseCharacter ──(컷신 재생)──▶ VideoManager / ResourcesManager
 | UI | UIManager | 캐릭터 슬롯 생성, HP바·스킬 게이지·사망 표시 바인딩 |
 
 ---
+
+## 10. 해결한 주요 버그
+
+### 10-1. HP바 오버플로우
+
+Sort 버프나 레벨업으로 `_maxHp`가 증가할 때, 스탯 구조체 안의 값은 갱신되지만 UI가 참조하는 `CurrentHp.MaxValue`는 초기값에 머물러 있어 HP바가 100%를 초과하여 표시되는 현상이 발생했습니다. 힐러의 경우 308%까지 넘어가는 것을 확인했습니다.
+
+스탯 구조체 교체와 `CurrentHp.MaxValue` 갱신을 하나의 메서드(`UpdateStats`)에서 처리하도록 하고, 모든 스탯 변경 경로에서 이 메서드를 호출하도록 통합하여 해결했습니다.
+
+### 10-2. 최대 HP 증가 시 현재 HP 미동기화
+
+Sort 버프나 레벨업으로 최대 HP가 증가했을 때, 최대치만 올라가고 현재 HP는 그대로 유지되어 캐릭터가 피격당한 것처럼 보이는 문제가 있었습니다. 힐러가 불필요한 회복을 반복하는 부작용도 발생했습니다.
+
+`UpdateStats` 내부에서 이전 최대 HP와 새 최대 HP의 차이(`hpDelta`)를 계산하여, 증가분만큼 현재 HP도 함께 회복하는 패턴을 추가했습니다. 사망 상태인 캐릭터는 스탯만 갱신하고 HP 회복은 부활 시점에서 처리하도록 `_isDead` 가드를 적용했습니다.
+
+### 10-3. SO → 데이터 테이블 전환 시 이중 참조
+
+데모 단계에서 BaseController의 `_stats`와 BaseCharacter의 `_currentStats`가 공존하여, 참조하는 위치에 따라 인스펙터 값 또는 SO 값이 읽히는 문제가 있었습니다.
+
+CBT 전환 과정에서 중복 변수를 제거하고 단일 경로로 통합하여 해결했습니다.
+
+### 10-4. 몬스터 디버프 해제 시 스탯 소실
+
+보스 스킬 디버프 해제 시 스탯을 통째로 복원하는 방식을 사용하고 있었는데, 디버프 중 레벨업이나 Sort 버프로 변경된 수치가 해제 시점에 함께 사라지는 버그가 발생했습니다.
+
+원본 복원 방식 대신 `_currentStats`와 `_baseStats`를 분리하고, 변화량을 기록하여 차감하는 델타 기반 구조로 재설계하여 해결했습니다.
+
+### 10-5. Sort 버프 초기화 누락
+
+Sort 버프가 웨이브 종료 후에도 리셋되지 않아, 다음 웨이브에서 이전 버프가 누적되는 문제가 있었습니다.
+
+`_sortBuffStats[]` 배열에 Sort로 추가된 수치를 기록하고, 웨이브 종료 시 기록분만 차감하여 리셋하는 `ResetSortBuffs()` 메서드를 구현했습니다. `GameManager`의 상태 변화를 `OnGameStateChanged()`로 구독하여, Sort 상태 진입 시 자동으로 호출되도록 연결했습니다.
+
+### 10-6. `skills[0]` 초기화 순서
+
+스킬 리스트의 인덱스 순서가 보장되지 않아, 기본공격이 `skills[0]`이 아닌 위치에 들어가면서 공격이 발동되지 않는 문제가 발생했습니다.
+
+`Init` 내부에서 기본공격을 `[0]`, 액티브 스킬을 `[1]`로 인덱스 순서를 명시적으로 지정하여 해결했습니다.
+
+### 10-7. 스킬 초기화 순서 문제로 아군 공격
+
+`skills` 인덱스 순서가 잘못된 상태에서, 기본공격의 `SKILL_AT`(타겟 타입)이 의도와 다른 값으로 읽혀 플레이어가 아군을 적으로 탐지하여 공격하는 현상이 발생했습니다. 궁수가 액티브 스킬을 사용하면 본인이 사망하는 증상으로 나타났습니다.
+
+10-6의 스킬 인덱스 순서 수정과 함께, 프리팹 레이어 설정을 점검하여 탐지 필터가 정상 동작하도록 해결했습니다.
+
+### 10-8. 힐러 타겟 재탐색 미수행
+
+힐러가 한 번 잡은 회복 대상만 계속 치유하고, 더 체력이 낮은 다른 아군으로 타겟을 전환하지 않는 문제가 있었습니다. 전원 풀피 상태에서도 기존 타겟에게 회복을 반복하는 증상이 함께 나타났습니다.
+
+`AttackPlayerState`에서 `EFindType.LowestHp`인 경우 매 공격 후 `FindTarget()`을 다시 호출하여 가장 HP 비율이 낮은 아군으로 타겟을 갱신하도록 했습니다. 전원 풀피이면 `null`이 반환되어 `Idle` 상태로 복귀하도록 처리했습니다.
+
+### 10-9. 부활 스택 오버플로우
+
+`DiePlayerState.Exit() → Revive() → ChangeState() → Exit()` 순환 호출로 스택 오버플로우가 발생했습니다.
+
+`Revive()` 내부에서 상태 전이를 제거하고, 부활 코루틴 완료 시 `PlayerManager`에서 `ChangeState(SpawnState)`를 호출하는 구조로 분리하여 해결했습니다.
+
+### 10-10. 스킬 시전 중 사망 시 스킬 미발동
+
+스킬 컷신 영상이 재생되는 동안 캐릭터가 사망하면, `ExecuteActiveSkill()` 콜백이 사망 상태에서 실행되어 스킬이 정상 작동하지 않는 문제가 있었습니다.
+
+`TryUseActiveSkill()` 첫 줄에 사망 체크를 추가하고(CC/쿨타임/타겟보다 우선), `ExecuteActiveSkill()` 진입부에도 동일한 체크를 추가하여 해결했습니다.
+
+### 10-11. 튜토리얼 Sort 후 스탯 적용 에러
+
+튜토리얼에서는 캐릭터 2명만 스폰되어 `_characters[]` 배열에 `null` 인덱스가 존재합니다. Sort 완료 시 `null` 캐릭터에 접근하면서 에러가 발생했습니다.
+
+`ApplyBuff()`에 index 범위 체크 및 `null` 가드를 추가하고, 캐릭터 배열을 순회하는 모든 메서드(`ResetSortBuffs`, `SetCharacterBattleState`, `ApplyRelicStats`)에도 `null` 가드를 일괄 적용하여 해결했습니다. 또한 튜토리얼 분기에서 누락되어 있던 후처리(유물 적용, Sort UI 동기화, `GameManager` 상태 구독)를 추가했습니다.
