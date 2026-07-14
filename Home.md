@@ -10,6 +10,7 @@
 ## NPC
 - [아군NPC](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/%EC%95%84%EA%B5%B0NPC)
 - [몬스터](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/Monster-%EC%84%A4%EA%B3%84-%EA%B5%AC%EC%A1%B0)
+- [스킬 구조 설계](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/%EC%8A%A4%ED%82%AC-%EB%A1%9C%EC%A7%81-%EC%84%A4%EA%B3%84)
 
 
 ## 3Sort
