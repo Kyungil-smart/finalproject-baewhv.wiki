@@ -24,7 +24,7 @@
 ## 기술 스택
 - [Addressable](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/Addressable)
 - [DoTween](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/DoTween)
-- [구글 Ads](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/GoogleAds)
+- [구글 Ads](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/Google-AdMob-SDK)
 - [NavMeshPlus](https://github.com/Kyungil-smart/finalproject-baewhv/wiki/NavMeshPlus)
 
 ## 디자인 패턴
