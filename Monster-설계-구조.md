@@ -75,5 +75,6 @@
 ## 스킬 로직 구현
 - 보스 몬스터의 스킬 뿐만 아니라 일반 몬스터의 기본 공격 또한 스킬로 취급하도록 구현했다. 첫 설계 시 BaseController에서 스킬 로직도 관리하도록 하였으나 BaseController의 부담이 커지고 결합도가 높아지는 현상이 발생해 BaseSkill 스크립트에서 스킬 로직만 따로 관리하도록 구현했다.
 
+스킬 로직 : https://github.com/Kyungil-smart/finalproject-baewhv/wiki/%EC%8A%A4%ED%82%AC-%EB%A1%9C%EC%A7%81-%EC%84%A4%EA%B3%84
 
 
